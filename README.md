@@ -12,12 +12,13 @@ Going to the cinema alone is easy to skip and awkward to arrange with strangers.
 
 ## What the demo shows
 
-- Onboarding that captures your preferences and who you want to meet
-- Matching with film, cinema and bar suggestions in Madrid
-- Share-with-friends flow (WhatsApp, Telegram)
-- English and Spanish interface
+- Sign-up with a simulated phone code, ID check and selfie (any camera picture stays on the phone and is not uploaded)
+- Taste questions and matching with someone for a film and a drink afterwards
+- A snapshot of films and showtimes at Madrid cinemas (26 November to 2 December 2026), with nearby bars
+- Chat, tickets you can save, and a simulated payment step
+- English and Spanish
 
-This is a clickable prototype for a class project. All films, cinemas, bars and people are fictional sample data. There is no backend, no real ID check and no payments.
+This is a clickable prototype for a class project. The people are fictional. There is no backend, no real ID check and no money is taken. Film posters and brand logos belong to their owners and are shown only to illustrate the concept; the project is not affiliated with them.
 
 ## How it was built
 

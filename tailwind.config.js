@@ -2,22 +2,25 @@
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
+    // Square corners everywhere; only radio dots and the day marker are round.
+    borderRadius: { none: '0', DEFAULT: '0', full: '9999px' },
     extend: {
       colors: {
-        paper: '#FBF9F4',
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        soft: 'rgb(var(--soft) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        act: 'rgb(var(--act) / <alpha-value>)',
+        actink: 'rgb(var(--actink) / <alpha-value>)',
         night: '#2B0A12',
         maroon: '#6E1A31',
         yellow: '#F8CD4B',
         blue: '#1A00B0',
-        sky: '#D6E8F5',
-        panel: '#FFFFFF',
-        panel2: '#F3EDE0',
-        line: '#E4DACA',
-        muted: '#7B6168',
       },
       fontFamily: {
-        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        display: ['Anton', 'Impact', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        display: ['var(--head)', 'system-ui', 'sans-serif'],
+        logo: ['Outfit', 'system-ui', 'sans-serif'],
       },
     },
   },
