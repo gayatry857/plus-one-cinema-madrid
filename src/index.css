@@ -93,11 +93,6 @@ button { font-family: inherit; }
     background: linear-gradient(to bottom, rgb(var(--bg) / 0.72), rgb(var(--bg) / 0.4) 60%, rgb(var(--bg) / 0));
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
-  /* Age wheel */
-  .age-wheel { touch-action: none; -webkit-user-select: none; }
-  .age-wheel:focus-visible { box-shadow: 0 0 0 2px rgb(var(--act)); }
-  .age-drum { perspective: 640px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); }
-  .age-year { position: absolute; left: 0; right: 0; top: -29px; height: 58px; line-height: 58px; text-align: center; font-size: 44px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; backface-visibility: hidden; will-change: transform, opacity, filter; }
   .veil { -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); background: rgb(var(--bg) / 0.62); }
   /* The yellow marker stroke behind a chosen answer */
   .marked { background: linear-gradient(transparent 55%, rgba(248,205,75,0.95) 55%); font-weight: 700; }

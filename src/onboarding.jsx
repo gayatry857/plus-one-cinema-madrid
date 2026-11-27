@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { GENRES, FAVOURITES, LANGUAGES, POPCORN, TALK, DRINKS, PEOPLE } from './data.js'
 import { useI18n } from './i18n.jsx'
 import { PhoneStep } from './otp.jsx'
-import { AgeWheel } from './agewheel.jsx'
 import { Avatar, Button, Chip, Headline, Icon, Title, Toggle, VerifiedBadge } from './ui.jsx'
-import { ArtGlasses, ArtMatch, ArtRow, ArtScreen, ArtSeats, ArtStamp, ArtTaste } from './art.jsx'
+import { ArtGlasses, ArtMatch, ArtSeats, ArtStamp, ArtTaste } from './art.jsx'
 
 export const QUESTIONS = [
   { key: 'film', options: FAVOURITES.map((f) => f.id), label: (t, v) => t.fav(v, FAVOURITES), chips: true, own: true },
@@ -17,8 +16,8 @@ export const QUESTIONS = [
 /* ---------- intro ---------- */
 const STEPS = [ArtTaste, ArtMatch, ArtSeats, ArtGlasses]
 
-// The evening as a strip of film: one frame per step, with the drawing sliding into its frame.
-function HowItWorks() {
+// One page: the promise, then the evening as a strip of film, one frame per step, with the drawing sliding into its frame.
+export function Intro({ c }) {
   const { t } = useI18n()
   const box = useRef(null)
   useEffect(() => {
@@ -39,8 +38,9 @@ function HowItWorks() {
     return () => seen.disconnect()
   }, [])
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <h1 className="pb-4 text-[2.4rem]"><Headline>{t('intro.2.t')}</Headline></h1>
+    <div className="screen-enter flex h-[calc(100dvh-120px)] min-h-[520px] flex-col">
+      <h1 className="text-[2.4rem]"><Headline>{t('intro.1.t')}</Headline></h1>
+      <p className="mb-4 mt-2 text-lg text-ink/80">{t('intro.1.s')}</p>
       <div ref={box} className="film-window min-h-0 flex-1 overflow-y-auto">
         <div className="film-strip">
           <div className="film-edge" aria-hidden="true"><span>PLUS ONE CINEMA</span><span>SAFETY FILM</span></div>
@@ -52,29 +52,8 @@ function HowItWorks() {
           ))}
         </div>
       </div>
-    </div>
-  )
-}
-
-export function Intro({ c }) {
-  const { t } = useI18n()
-  const [i, setI] = useState(0)
-  return (
-    <div className="flex h-[calc(100dvh-120px)] min-h-[520px] flex-col">
-      <div key={i} className="screen-enter flex min-h-0 flex-1 flex-col">
-        {i === 1 ? <HowItWorks /> : (
-          <div className="flex min-h-0 flex-1 flex-col justify-center">
-            <div className="-mx-5 mb-6 flex min-h-0 justify-center">
-              {i === 0 ? <ArtScreen className="max-h-full w-full" /> : <ArtRow className="max-h-full w-full" />}
-            </div>
-            <h1 className={i === 0 ? 'text-5xl' : 'text-[2.4rem]'}><Headline>{t(`intro.${i + 1}.t`)}</Headline></h1>
-            <p className="mt-4 text-lg text-ink/80">{t(`intro.${i + 1}.s`)}</p>
-          </div>
-        )}
-      </div>
       <div className="pt-4">
-        <Button onClick={() => (i < 2 ? setI(i + 1) : c.go('signup'))}>{i < 2 ? t('intro.next') : t('intro.build')}</Button>
-        <button onClick={() => c.go('signup')} className={`mt-1 w-full py-3 text-sm font-semibold text-soft ${i < 2 ? '' : 'invisible'}`}>{t('intro.skip')}</button>
+        <Button onClick={() => c.go('signup')}>{t('intro.build')}</Button>
       </div>
     </div>
   )
@@ -88,6 +67,37 @@ export function SignUp({ c }) {
       <Title>{t('su.title')}</Title>
       <NameAge profile={c.profile} setProfile={c.setProfile} />
       <div className="mt-10"><Button disabled={!c.profile.name.trim()} onClick={() => c.go('verify')}>{t('taste.continue')}</Button></div>
+    </div>
+  )
+}
+
+// Ages side by side: swipe or tap, and the strip snaps with the chosen age in the middle.
+const AGE_W = 56
+function AgeStrip({ value, onChange, label }) {
+  const box = useRef(null)
+  useEffect(() => { box.current.scrollLeft = (value - 18) * AGE_W }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const clamp = (n) => Math.min(99, Math.max(18, n))
+  const go = (n) => box.current.scrollTo({ left: (clamp(n) - 18) * AGE_W, behavior: 'smooth' })
+  const scrolled = () => {
+    const age = clamp(18 + Math.round(box.current.scrollLeft / AGE_W))
+    if (age !== value) { onChange(age); navigator.vibrate?.(4) }
+  }
+  const key = (e) => {
+    const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]
+    if (step) { e.preventDefault(); go(value + step) }
+  }
+  return (
+    <div className="relative mt-2">
+      <div ref={box} onScroll={scrolled} onKeyDown={key} role="slider" tabIndex={0} aria-label={label} aria-valuemin={18} aria-valuemax={99} aria-valuenow={value}
+        className="flex h-14 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,#000_30%,#000_70%,transparent)]">
+        <span className="shrink-0" style={{ width: `calc(50% - ${AGE_W / 2}px)` }} />
+        {Array.from({ length: 82 }, (_, i) => i + 18).map((n) => (
+          <button key={n} type="button" tabIndex={-1} onClick={() => go(n)} style={{ width: AGE_W }}
+            className={`shrink-0 snap-center font-display tabular-nums transition-all ${n === value ? 'text-4xl text-act' : 'text-xl text-soft'}`}>{n}</button>
+        ))}
+        <span className="shrink-0" style={{ width: `calc(50% - ${AGE_W / 2}px)` }} />
+      </div>
+      <span aria-hidden="true" className="mx-auto block h-1 w-8 bg-yellow" />
     </div>
   )
 }
@@ -108,9 +118,11 @@ function NameAge({ profile, setProfile }) {
         </div>
       </section>
       <section>
-        <h2 className="mb-3 font-bold">{t('form.age')}</h2>
-        <AgeWheel value={profile.age} onChange={(age) => set({ age })} label={t('form.age')} suffix={t('form.years')} />
-        <p className="mt-3 text-center text-sm text-soft">{t('form.age18')}</p>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-bold">{t('form.age')}</h2>
+          <p className="text-sm text-soft">{t('form.age18')}</p>
+        </div>
+        <AgeStrip value={profile.age} onChange={(age) => set({ age })} label={t('form.age')} />
       </section>
     </div>
   )

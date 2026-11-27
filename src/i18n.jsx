@@ -431,7 +431,7 @@ Object.assign(S, {
   'menu.tickets': ['My tickets', 'Mis entradas'],
   'menu.support': ['Customer support', 'Atención al cliente'],
 
-  'intro.1.s': ['Pick a film and we find someone who wants to see it too, with taste like yours. You get two seats side by side.', 'Elige una película y encontramos a alguien que también quiere verla, con gustos como los tuyos. Tendréis dos asientos juntos.'],
+  'intro.1.s': ['Find someone who wants to see the same film.', 'Encuentra a alguien que quiere ver la misma película.'],
   'intro.3.s': ['A good film, a seat beside you and someone to talk it over with.', 'Una buena película, un asiento a tu lado y alguien con quien comentarla.'],
 
   'form.namePh': ['First name', 'Nombre'],
@@ -499,7 +499,6 @@ Object.assign(S, {
   'ice.r3.salty': ['Yes, as long as it is salty.', 'Sí, siempre que sean saladas.'],
   'ice.4': ['Shall we meet at the door ten minutes early?', '¿Quedamos en la puerta diez minutos antes?'],
   'ice.r4': ['Ten minutes early works for me. See you there.', 'Me va bien diez minutos antes. Allí nos vemos.'],
-  'form.years': ['years', 'años'],
   'map.open': ['Open location', 'Abrir ubicación'], 'map.title': ['Open with', 'Abrir con'],
   'chat.btn': ['Message {name}', 'Escribir a {name}'], 'chat.title': ['Message [{name}]', 'Mensaje a [{name}]'],
   'chat.ph': ['Write a message', 'Escribe un mensaje'], 'chat.send': ['Send', 'Enviar'],
