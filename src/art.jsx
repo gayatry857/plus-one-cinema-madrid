@@ -145,20 +145,3 @@ export function ArtGlasses() {
   )
 }
 
-// A cinema ticket that gets stamped.
-export function ArtStamp({ label }) {
-  return (
-    <svg viewBox="0 0 340 200" className="w-full" aria-hidden="true">
-      <path d="M10 30 H330 V82 a18 18 0 0 0 0 36 V170 H10 V118 a18 18 0 0 0 0 -36Z" fill={W} stroke={M} strokeWidth="4" />
-      <path d="M240 34 V166" stroke={N} strokeWidth="3" strokeDasharray="8 8" />
-      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={262 + i * 11} y="58" width={i % 2 ? 3 : 7} height="84" fill={N} />)}
-      <rect x="38" y="60" width="150" height="14" fill={N} opacity="0.15" />
-      <rect x="38" y="86" width="110" height="14" fill={N} opacity="0.15" />
-      <rect x="38" y="126" width="170" height="14" fill={N} opacity="0.15" />
-      <g className="stamp">
-        <rect x="56" y="68" width="188" height="64" fill={Y} stroke={N} strokeWidth="5" />
-        <text x="150" y="114" textAnchor="middle" fontFamily="Outfit, sans-serif" fontWeight="600" letterSpacing="4" fontSize="28" fill={N}>{label}</text>
-      </g>
-    </svg>
-  )
-}

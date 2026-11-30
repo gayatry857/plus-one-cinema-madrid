@@ -3,7 +3,7 @@ import { GENRES, FAVOURITES, LANGUAGES, POPCORN, TALK, DRINKS, PEOPLE } from './
 import { useI18n } from './i18n.jsx'
 import { PhoneStep } from './otp.jsx'
 import { Avatar, Button, Chip, Headline, Icon, Title, Toggle, VerifiedBadge } from './ui.jsx'
-import { ArtGlasses, ArtMatch, ArtSeats, ArtStamp, ArtTaste } from './art.jsx'
+import { ArtGlasses, ArtMatch, ArtSeats, ArtTaste } from './art.jsx'
 
 export const QUESTIONS = [
   { key: 'film', options: FAVOURITES.map((f) => f.id), label: (t, v) => t.fav(v, FAVOURITES), chips: true, own: true },
@@ -132,7 +132,7 @@ function NameAge({ profile, setProfile }) {
 const DOCS = ['id', 'passport', 'licence']
 
 // Live camera on the phone. The picture is only held in memory to show it back; nothing is sent anywhere.
-function Camera({ facing, wide, onReady }) {
+function Camera({ facing, wide, onReady, onShot }) {
   const { t } = useI18n()
   const [state, setState] = useState('idle')
   const [shot, setShot] = useState('')
@@ -175,7 +175,9 @@ function Camera({ facing, wide, onReady }) {
     cv.width = v.videoWidth
     cv.height = v.videoHeight
     cv.getContext('2d').drawImage(v, 0, 0)
-    setShot(cv.toDataURL('image/jpeg', 0.8))
+    const picture = cv.toDataURL('image/jpeg', 0.8)
+    setShot(picture)
+    onShot?.(picture)
     stop()
     setState('shot')
     onReady(true)
@@ -212,6 +214,7 @@ export function Verify({ c }) {
   const [doc, setDoc] = useState('id')
   const [ready, setReady] = useState(false)
   const [checks, setChecks] = useState(0)
+  const [selfie, setSelfie] = useState('') // held on this screen only, never saved or sent
   const next = (n) => { setReady(false); setStep(n) }
   const onReady = (ok, skipped) => {
     if (skipped) next(step + 1)
@@ -258,7 +261,7 @@ export function Verify({ c }) {
       {bar}
       <Title sub={t('ver.step2sub')}>{t('ver.step2')}</Title>
       {demo(t('ver.demoSelfie'))}
-      <Camera key="selfie-cam" facing="user" onReady={onReady} />
+      <Camera key="selfie-cam" facing="user" onReady={onReady} onShot={setSelfie} />
       {ready && <div className="mt-3"><Button onClick={() => next(3)}>{t('ver.check')}</Button></div>}
     </div>
   )
@@ -277,9 +280,22 @@ export function Verify({ c }) {
 
   return (
     <div className="flex min-h-[72vh] flex-col justify-center">
-      <ArtStamp label={t('ver.stamp')} />
-      <h1 className="mt-8 text-5xl"><Headline>{t('ver.done')}</Headline></h1>
-      <p className="mt-4 text-lg text-ink/80">{t('ver.doneText')}</p>
+      {/* their own picture as one frame of film */}
+      <div className="overflow-hidden">
+        <div className="film-strip">
+          <div className="film-edge" aria-hidden="true"><span>PLUS ONE CINEMA</span><span>SAFETY FILM</span></div>
+          <figure className="art-frame flex flex-col overflow-hidden p-2 text-center" style={{ height: 258 }}>
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-lg bg-night">
+              {selfie
+                ? <img src={selfie} alt="" className="h-full w-full -scale-x-100 object-cover" style={{ filter: 'sepia(0.35) saturate(0.9)' }} />
+                : <span className="font-display text-7xl text-[#F6E6C4]">{c.profile.name.trim().charAt(0).toUpperCase()}</span>}
+            </div>
+            <figcaption className="truncate pt-2 font-display text-lg leading-tight">{[c.profile.name.trim(), c.profile.age].filter(Boolean).join(', ')}</figcaption>
+          </figure>
+        </div>
+      </div>
+      <h1 className="mt-8 text-center text-[2.4rem]"><Headline>{t('ver.done')}</Headline></h1>
+      <p className="mt-3 text-center text-lg text-ink/80">{t('ver.doneText')}</p>
       <div className="mt-10"><Button onClick={() => c.go('questions', true)}>{t('step.1')}</Button></div>
     </div>
   )

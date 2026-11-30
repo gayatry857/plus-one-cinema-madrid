@@ -442,7 +442,6 @@ Object.assign(S, {
   'cam.shot': ['Take photo', 'Hacer foto'], 'cam.retake': ['Retake', 'Repetir'],
   'cam.error': ['The camera could not open. Allow camera access, or carry on without it.', 'No se pudo abrir la cámara. Permite el acceso o continúa sin ella.'],
   'cam.skip': ['Continue without camera', 'Continuar sin cámara'],
-  'ver.stamp': ['VERIFIED', 'VERIFICADO'],
   'ver.done': ['You are [verified]', 'Estás [verificado]'],
   'ver.doneText': ['You are all set to start finding your cinema buddy.', 'Ya puedes empezar a buscar a tu compañero de cine.'],
 

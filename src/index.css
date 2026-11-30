@@ -106,7 +106,6 @@ button { font-family: inherit; }
 @keyframes scratch { 0% { transform: translateX(0); } 50% { transform: translateX(3px); } 100% { transform: translateX(-2px); } }
 @keyframes drawer { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes rise { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes stamp { 0% { transform: scale(2.4) rotate(-28deg); opacity: 0; } 70% { opacity: 1; } 100% { transform: scale(1) rotate(-12deg); opacity: 1; } }
 
 .swipe-line { animation: swipeLine 1.6s ease-in-out infinite; transform-origin: bottom; }
 .screen-enter { animation: enter 0.38s ease both; }
@@ -114,7 +113,6 @@ button { font-family: inherit; }
 .load { animation: load 3.6s linear both; transform-origin: left; }
 .drawer { animation: drawer 0.25s ease both; }
 .sheet { animation: rise 0.25s ease both; }
-.stamp { animation: stamp 0.55s 0.35s ease-out both; transform-origin: center; transform-box: fill-box; }
 
 /* Art that moves into place when its panel scrolls into view */
 .move { transition: transform 0.8s cubic-bezier(.2,.8,.2,1); transform-box: fill-box; transform-origin: center; }
