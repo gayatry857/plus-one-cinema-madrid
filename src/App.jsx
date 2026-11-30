@@ -21,6 +21,8 @@ const SCREENS = {
   checkin: Checkin, mood: Mood, bar: Bar, barDetail: BarDetail, afterglow: Afterglow, after: After,
   safety: Safety, premium: Premium, support: Support, tickets: Tickets,
 }
+// On a laptop these screens use the full width; the rest stay in a centred reading column.
+const WIDE = ['intro', 'films', 'showtimes']
 const NEEDS_SEL = ['matching', 'match', 'seats', 'pay', 'confirm', 'chat', 'checkin', 'mood', 'bar', 'barDetail', 'afterglow', 'after']
 const NEEDS_LEAD = ['seats', 'pay', 'confirm', 'chat', 'checkin', 'mood', 'bar', 'barDetail', 'afterglow', 'after']
 const NEEDS_MOOD = ['bar', 'barDetail', 'afterglow', 'after']
@@ -152,7 +154,7 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, setLang }}>
       <div className="flex min-h-full justify-center">
-        <div className="relative min-h-screen w-full max-w-md">
+        <div className="relative min-h-screen w-full max-w-md lg:max-w-6xl">
           {screen !== 'splash' && <Backdrop />}
           {screen !== 'splash' && (
             <header className="top-blend sticky top-0 z-30 flex items-center gap-2 px-4 py-3">
@@ -168,7 +170,7 @@ export default function App() {
             </header>
           )}
 
-          <main key={key} className={screen === 'splash' ? '' : 'screen-enter px-5 pb-8 pt-6'}>
+          <main key={key} className={screen === 'splash' ? '' : `screen-enter px-5 pb-8 pt-6 lg:mx-auto lg:w-full ${WIDE.includes(key) ? 'lg:max-w-5xl' : 'lg:max-w-xl'}`}>
             <Screen c={c} />
           </main>
 

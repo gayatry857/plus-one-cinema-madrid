@@ -38,10 +38,10 @@ export function Intro({ c }) {
     return () => seen.disconnect()
   }, [])
   return (
-    <div className="screen-enter flex h-[calc(100dvh-120px)] min-h-[520px] flex-col">
-      <h1 className="text-[2.4rem]"><Headline>{t('intro.1.t')}</Headline></h1>
-      <p className="mb-4 mt-2 text-lg text-ink/80">{t('intro.1.s')}</p>
-      <div ref={box} className="film-window min-h-0 flex-1 overflow-y-auto">
+    <div className="screen-enter flex h-[calc(100dvh-120px)] min-h-[520px] flex-col lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_auto_1fr] lg:gap-x-16">
+      <h1 className="text-[2.4rem] lg:row-start-2 lg:text-6xl"><Headline>{t('intro.1.t')}</Headline></h1>
+      <p className="mb-4 mt-2 text-lg text-ink/80 lg:row-start-3 lg:mt-5 lg:text-xl">{t('intro.1.s')}</p>
+      <div ref={box} className="film-window min-h-0 flex-1 overflow-y-auto lg:col-start-2 lg:row-span-5 lg:row-start-1">
         <div className="film-strip">
           <div className="film-edge" aria-hidden="true"><span>PLUS ONE CINEMA</span><span>SAFETY FILM</span></div>
           {STEPS.map((Art, n) => (
@@ -52,7 +52,7 @@ export function Intro({ c }) {
           ))}
         </div>
       </div>
-      <div className="pt-4">
+      <div className="pt-4 lg:row-start-4 lg:max-w-sm">
         <Button onClick={() => c.go('signup')}>{t('intro.build')}</Button>
       </div>
     </div>
@@ -131,15 +131,17 @@ function NameAge({ profile, setProfile }) {
 /* ---------- verification ---------- */
 const DOCS = ['id', 'passport', 'licence']
 
-// Live camera on the phone. The picture is only held in memory to show it back; nothing is sent anywhere.
-function Camera({ facing, wide, onReady, onShot }) {
+// Take a picture or choose a file. It is only held in memory to show it back; nothing is sent anywhere.
+function Camera({ facing, wide, onReady, onShot, accept, uploadLabel }) {
   const { t } = useI18n()
   const [state, setState] = useState('idle')
   const [shot, setShot] = useState('')
+  const [file, setFile] = useState(null) // set when they chose a file instead of using the camera
+  const picker = useRef(null)
   const video = useRef(null)
   const stream = useRef(null)
   const alive = useRef(true)
-  const mirror = facing === 'user' ? '-scale-x-100' : ''
+  const mirror = facing === 'user' && !file ? '-scale-x-100' : ''
 
   const stop = () => {
     stream.current?.getTracks().forEach((tr) => tr.stop())
@@ -176,18 +178,38 @@ function Camera({ facing, wide, onReady, onShot }) {
     cv.height = v.videoHeight
     cv.getContext('2d').drawImage(v, 0, 0)
     const picture = cv.toDataURL('image/jpeg', 0.8)
+    setFile(null)
     setShot(picture)
-    onShot?.(picture)
+    onShot?.({ src: picture, mirror: facing === 'user' })
     stop()
     setState('shot')
     onReady(true)
+  }
+
+  const choose = (e) => {
+    const picked = e.target.files?.[0]
+    e.target.value = ''
+    if (!picked) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (!alive.current) return
+      const image = picked.type.startsWith('image/')
+      stop()
+      setFile({ name: picked.name, image })
+      setShot(String(reader.result))
+      onShot?.(image ? { src: String(reader.result), mirror: false } : null)
+      setState('shot')
+      onReady(true)
+    }
+    reader.readAsDataURL(picked)
   }
 
   return (
     <div>
       <div className={`relative mx-auto mb-4 overflow-hidden bg-night ${wide ? 'aspect-[4/3] w-full' : 'aspect-[3/4] w-4/5'}`}>
         {state === 'live' && <video ref={video} playsInline muted autoPlay className={`h-full w-full object-cover ${mirror}`} />}
-        {state === 'shot' && <img src={shot} alt="" className={`h-full w-full object-cover ${mirror}`} />}
+        {state === 'shot' && (!file || file.image) && <img src={shot} alt="" className={`h-full w-full ${file ? 'object-contain' : 'object-cover'} ${mirror}`} />}
+        {state === 'shot' && file && !file.image && <div className="flex h-full items-center justify-center break-all px-8 text-center font-semibold text-[#fff]">{file.name}</div>}
         {state !== 'live' && state !== 'shot' && (
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-[#fff]/70">
             <Icon name="camera" size={40} />
@@ -200,8 +222,10 @@ function Camera({ facing, wide, onReady, onShot }) {
       </div>
       <div className="space-y-3">
         {state === 'live' && <Button icon="camera" onClick={take}>{t('cam.shot')}</Button>}
-        {state === 'shot' && <Button variant="ghost" onClick={open}>{t('cam.retake')}</Button>}
+        {state === 'shot' && <Button variant="ghost" onClick={() => (file ? picker.current.click() : open())}>{t(file ? 'cam.another' : 'cam.retake')}</Button>}
         {(state === 'idle' || state === 'error') && <Button variant="ghost" icon="camera" onClick={open}>{t('cam.open')}</Button>}
+        {state !== 'shot' && <Button variant="ghost" icon="upload" onClick={() => picker.current.click()}>{uploadLabel}</Button>}
+        <input ref={picker} type="file" accept={accept} onChange={choose} className="hidden" />
         {state !== 'shot' && <button onClick={() => { stop(); setState('idle'); onReady(true, true) }} className="w-full py-2 text-sm font-semibold text-soft">{t('cam.skip')}</button>}
       </div>
     </div>
@@ -214,7 +238,7 @@ export function Verify({ c }) {
   const [doc, setDoc] = useState('id')
   const [ready, setReady] = useState(false)
   const [checks, setChecks] = useState(0)
-  const [selfie, setSelfie] = useState('') // held on this screen only, never saved or sent
+  const [selfie, setSelfie] = useState(null) // held on this screen only, never saved or sent
   const next = (n) => { setReady(false); setStep(n) }
   const onReady = (ok, skipped) => {
     if (skipped) next(step + 1)
@@ -247,11 +271,11 @@ export function Verify({ c }) {
   if (step === 1) return (
     <div key="id">
       {bar}
-      <Title sub={t('ver.sub')}>{t('ver.title')}</Title>
+      <Title>{t('ver.title')}</Title>
       {demo(t('ver.demo'))}
       <h2 className="mb-3 font-bold">{t('ver.step1')}</h2>
       <div className="mb-4 flex flex-wrap gap-2">{DOCS.map((d) => <Chip key={d} active={doc === d} onClick={() => setDoc(d)}>{t('doc.' + d)}</Chip>)}</div>
-      <Camera key="id-cam" facing="environment" wide onReady={onReady} />
+      <Camera key="id-cam" facing="environment" wide onReady={onReady} accept="image/*,application/pdf" uploadLabel={t('cam.uploadDoc')} />
       {ready && <div className="mt-3"><Button onClick={() => next(2)}>{t('ver.next')}</Button></div>}
     </div>
   )
@@ -261,7 +285,7 @@ export function Verify({ c }) {
       {bar}
       <Title sub={t('ver.step2sub')}>{t('ver.step2')}</Title>
       {demo(t('ver.demoSelfie'))}
-      <Camera key="selfie-cam" facing="user" onReady={onReady} onShot={setSelfie} />
+      <Camera key="selfie-cam" facing="user" onReady={onReady} onShot={setSelfie} accept="image/*" uploadLabel={t('cam.uploadPhoto')} />
       {ready && <div className="mt-3"><Button onClick={() => next(3)}>{t('ver.check')}</Button></div>}
     </div>
   )
@@ -287,7 +311,7 @@ export function Verify({ c }) {
           <figure className="art-frame flex flex-col overflow-hidden p-2 text-center" style={{ height: 258 }}>
             <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-lg bg-night">
               {selfie
-                ? <img src={selfie} alt="" className="h-full w-full -scale-x-100 object-cover" style={{ filter: 'sepia(0.35) saturate(0.9)' }} />
+                ? <img src={selfie.src} alt="" className={`h-full w-full object-cover ${selfie.mirror ? '-scale-x-100' : ''}`} style={{ filter: 'sepia(0.35) saturate(0.9)' }} />
                 : <span className="font-display text-7xl text-[#F6E6C4]">{c.profile.name.trim().charAt(0).toUpperCase()}</span>}
             </div>
             <figcaption className="truncate pt-2 font-display text-lg leading-tight">{[c.profile.name.trim(), c.profile.age].filter(Boolean).join(', ')}</figcaption>

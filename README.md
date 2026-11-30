@@ -2,7 +2,7 @@
 
 A social cinema app concept for Madrid: find the right person, the right film and the right bar, so nobody has to watch alone.
 
-**Try it now: https://plusonecinema6866.z1.web.core.windows.net/** (no sign-up, works best on a phone)
+**Try it now: https://plusonecinema6866.z1.web.core.windows.net/** (no sign-up, works on phones and laptops)
 
 ![Plus One Cinema welcome screen](docs/screenshot.png)
 
@@ -12,7 +12,7 @@ Going to the cinema alone is easy to skip and awkward to arrange with strangers.
 
 ## What the demo shows
 
-- Sign-up with a simulated phone code, ID check and selfie (any camera picture stays on the phone and is not uploaded)
+- Sign-up with a simulated phone code, ID check and selfie by camera or file (pictures stay on your device and are not uploaded)
 - Taste questions and matching with someone for a film and a drink afterwards
 - A snapshot of films and showtimes at Madrid cinemas (26 November to 2 December 2026), with nearby bars
 - Chat, tickets you can save, and a simulated payment step

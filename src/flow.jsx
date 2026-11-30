@@ -114,7 +114,7 @@ export function Films({ c }) {
           <Button variant="ghost" onClick={() => { setLangs([]); setVose(false) }}>{t('films.emptyBtn')}</Button>
         </div>
       )}
-      <div className="mb-6 grid grid-cols-2 items-start gap-x-4 gap-y-7">
+      <div className="mb-6 grid grid-cols-2 items-start gap-x-4 gap-y-7 lg:grid-cols-5 lg:gap-x-6">
         {list.map((f) => {
           const tags = [...new Set(f.showings.map((s) => t.lang(s.audio) + (s.version === 'VOSE' ? ' (' + t('films.vo') + ')' : '')))]
           return (
@@ -144,13 +144,14 @@ export function Showtimes({ c }) {
     c.go('matching')
   }
   return (
-    <div>
-      <div className="mb-6 text-center">
-        <img src={film.poster} alt="" className="art mx-auto aspect-[7/10] w-44 object-cover" />
+    <div className="lg:grid lg:grid-cols-[18rem_1fr] lg:items-start lg:gap-14">
+      <div className="mb-6 text-center lg:sticky lg:top-24">
+        <img src={film.poster} alt="" className="art mx-auto aspect-[7/10] w-44 object-cover lg:w-full" />
         <h2 className="mt-3 text-2xl font-semibold leading-tight">{t.l(film.title)}</h2>
         <p className="mt-1 text-sm text-soft">{film.genreLabel ? t.l(film.genreLabel) : t.genre(film.genre)}, {Math.floor(film.runtime / 60)}h {film.runtime % 60}m</p>
         <p className="mt-2 text-sm text-ink/80">{t.l(film.blurb)}</p>
       </div>
+      <div className="min-w-0">
       <Title sub={t('st.pick')}>{t('st.title')}</Title>
       <div className="-mx-5 mb-2 flex gap-2 overflow-x-auto px-5 pb-3">
         {DAYS.map((d, i) => (
@@ -178,6 +179,7 @@ export function Showtimes({ c }) {
           {t('films.pickTime')}
         </button>
       )}
+      </div>
     </div>
   )
 }

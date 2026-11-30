@@ -26,7 +26,7 @@ export function PhoneStep({ onDone }) {
 
   return (
     <div>
-      <Title sub={t('otp.sub')}>{t('otp.title')}</Title>
+      <Title>{t('otp.title')}</Title>
       <p className="mb-6 text-sm font-semibold">{t('otp.demo')}</p>
       <label htmlFor="phone" className="block font-bold">{t('otp.phone')}</label>
       <div className="flex items-end gap-3">

@@ -17,6 +17,7 @@ const PATHS = {
   phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z" />,
   flag: <path d="M5 21V4M5 4h12l-2 4 2 4H5" />,
   refresh: <path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7" />,
+  upload: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
   share: <path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2" />,
   chat: <path d="M4 5h16v11H9l-5 4V5z" />,
   calendar: <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" />,
