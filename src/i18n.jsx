@@ -464,7 +464,7 @@ Object.assign(S, {
   'ag.hereSub': ['You are both marked as arrived at {bar}. Enjoy!', 'Queda anotado que estáis en {bar}. ¡Disfrutad!'],
   'menu.look': ['Appearance', 'Apariencia'],
   'st.none': ['No showings on this day. Try another one.', 'No hay sesiones este día. Prueba otro.'],
-  'films.foot': ['Showtimes from Renoir Plaza de España and Cines Embajadores, 26 November to 2 December.', 'Horarios de Renoir Plaza de España y Cines Embajadores, del 26 de noviembre al 2 de diciembre.'],
+  'films.foot': ['Showtimes from Renoir Plaza de España and Cines Embajadores, 30 November to 3 December.', 'Horarios de Renoir Plaza de España y Cines Embajadores, del 30 de noviembre al 3 de diciembre.'],
   'chat.empty': ['Say hello. Tap to ask:', 'Saluda. Toca para preguntar:'],
   'look.auto': ['Match phone', 'Como el móvil'], 'look.light': ['Light', 'Claro'], 'look.dark': ['Dark', 'Oscuro'],
   'ci.lights': ['The lights are going down.', 'Las luces se están apagando.'],

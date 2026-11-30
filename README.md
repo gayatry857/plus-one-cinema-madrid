@@ -14,7 +14,7 @@ Going to the cinema alone is easy to skip and awkward to arrange with strangers.
 
 - Sign-up with a simulated phone code, ID check and selfie by camera or file (pictures stay on your device and are not uploaded)
 - Taste questions and matching with someone for a film and a drink afterwards
-- A snapshot of films and showtimes at Madrid cinemas (26 November to 2 December 2026), with nearby bars
+- A snapshot of films and showtimes at Madrid cinemas (30 November to 3 December 2026), with nearby bars
 - Chat, tickets you can save, and a simulated payment step
 - English and Spanish
 
